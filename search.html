@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recherchez un film par son titre.">
+  <title>Rechercher un film – Ciné Village</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__icon" aria-hidden="true">▶</span> Ciné Village
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__list" id="main-menu">
+          <li><a class="nav__link" href="index.html">Accueil</a></li>
+          <li><a class="nav__link" href="search.html" aria-current="page">Rechercher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container section">
+    <h1 class="section__title">Rechercher un film</h1>
+
+    <form id="search-form" class="search-form" role="search" action="#">
+      <label class="search-form__label" for="search-input">Titre du film (en anglais)</label>
+      <div class="search-form__field">
+        <input id="search-input" class="search-form__input" type="search" name="q"
+               placeholder="Ex : Guardians of the Galaxy" autocomplete="off"
+               spellcheck="false" aria-describedby="search-hint">
+      </div>
+      <p id="search-hint" class="search-form__hint">Les résultats s'affichent pendant la saisie (3 caractères minimum).</p>
+    </form>
+
+    <p id="search-status" class="status" role="status" aria-live="polite" hidden></p>
+    <section aria-label="Résultats de la recherche">
+      <ul id="search-results" class="movie-grid"></ul>
+    </section>
+    <div class="section__actions">
+      <button id="search-load-more" class="button" type="button" hidden>Charger plus de résultats</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Ciné Village — Données fournies par <a href="https://www.omdbapi.com/">OMDb API</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/pages/search.js"></script>
+</body>
+</html>
