@@ -1,0 +1,132 @@
+/* ===== Boutons ===== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-s) var(--space-l);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  transform: none;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.button--small {
+  min-height: 2.5rem;
+  padding: var(--space-xs) var(--space-m);
+  font-size: 0.875rem;
+}
+
+/* ===== Messages d'état ===== */
+.status {
+  padding: var(--space-m);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.status[data-type='error'] {
+  color: var(--color-error);
+  border: 1px solid currentColor;
+}
+
+/* ===== Grille de films : 2 colonnes sur mobile, puis plus ===== */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-card__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card__inner:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.movie-card__poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--color-surface-hover);
+}
+
+.movie-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-m);
+}
+
+.movie-card__title {
+  margin-bottom: var(--space-xs);
+  font-size: 1rem;
+}
+
+.movie-card__year {
+  margin-bottom: var(--space-s);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.movie-card__plot {
+  display: none; /* masqué sur petit écran pour garder des cartes compactes */
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.movie-card__link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (min-width: 36em) {
+  .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: var(--space-l);
+  }
+
+  .movie-card__plot {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 64em) {
+  .movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
