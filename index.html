@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez les films tendances de votre cinéma de village.">
+  <title>Ciné Village – Films à l'affiche</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__icon" aria-hidden="true">▶</span> Ciné Village
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+        <ul class="nav__list" id="main-menu">
+          <li><a class="nav__link" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="nav__link" href="search.html">Rechercher</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">Les films du moment</h1>
+        <p class="hero__text">Retrouvez la sélection tendance de votre cinéma et préparez votre prochaine séance.</p>
+        <a class="button" href="search.html">Rechercher un film</a>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="trending-title">
+      <h2 id="trending-title" class="section__title">Tendances</h2>
+      <p id="trending-status" class="status" role="status" aria-live="polite" hidden></p>
+      <ul id="trending-list" class="movie-grid"></ul>
+      <div class="section__actions">
+        <button id="trending-load-more" class="button" type="button">Charger plus de films</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Ciné Village — Données fournies par <a href="https://www.omdbapi.com/">OMDb API</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/pages/home.js"></script>
+</body>
+</html>
