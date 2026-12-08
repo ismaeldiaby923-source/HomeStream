@@ -1,7 +1,6 @@
 /**
- * OMDb ne propose pas d'endpoint « tendances » : la sélection est donc
- * éditorialisée par le cinéma, via une liste d'identifiants IMDb.
- * Les détails de chaque film sont ensuite récupérés depuis l'API.
+ * OMDb ne propose pas de classement des tendances : la sélection de l'accueil
+ * est choisie par le cinéma, sous forme d'identifiants IMDb.
  */
 export const TRENDING_MOVIE_IDS = [
   'tt15239678', // Dune: Part Two

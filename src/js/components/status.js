@@ -1,6 +1,6 @@
 /**
- * Gère une zone de message (chargement, erreur, résultats) annoncée
- * aux lecteurs d'écran grâce à role="status" / aria-live dans le HTML.
+ * Zone de message (chargement, erreur, aucun résultat).
+ * Le HTML porte role="status" et aria-live : les lecteurs d'écran l'annoncent.
  */
 export function createStatus(element) {
   return {
@@ -16,8 +16,8 @@ export function createStatus(element) {
   };
 }
 
-/** Bascule un bouton « Charger plus » en état de chargement. */
-export function setButtonLoading(button, isLoading, idleLabel = 'Charger plus de films') {
+/** Met un bouton « Charger plus » en état de chargement, puis le rétablit. */
+export function setButtonLoading(button, isLoading, idleLabel) {
   button.disabled = isLoading;
   button.setAttribute('aria-busy', String(isLoading));
   button.textContent = isLoading ? 'Chargement…' : idleLabel;
