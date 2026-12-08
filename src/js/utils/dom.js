@@ -1,7 +1,7 @@
 /**
- * Petit utilitaire de création d'éléments.
- * Le texte passe toujours par textContent (jamais innerHTML) : les données
- * venant de l'API ne peuvent donc pas injecter de HTML/JS (protection XSS).
+ * Crée un élément HTML.
+ * Le texte passe toujours par textContent, jamais par innerHTML :
+ * les données de l'API ne peuvent donc pas injecter de code (protection XSS).
  */
 export function createElement(tag, { className, text, attrs = {} } = {}, children = []) {
   const element = document.createElement(tag);
@@ -14,7 +14,7 @@ export function createElement(tag, { className, text, attrs = {} } = {}, childre
   return element;
 }
 
-/** Valeur OMDb utilisable ? (l'API renvoie « N/A » pour les champs vides) */
+/** OMDb renvoie « N/A » pour les champs vides. */
 export function hasValue(value) {
   return Boolean(value) && value !== 'N/A';
 }

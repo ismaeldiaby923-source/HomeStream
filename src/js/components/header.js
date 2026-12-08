@@ -1,20 +1,19 @@
 /**
- * Comportement commun à toutes les pages : menu mobile et lien actif.
+ * Menu de navigation mobile : ouverture au clic, fermeture avec Échap
+ * (le focus revient alors sur le bouton).
  */
 export function initHeader() {
   const toggle = document.querySelector('.nav-toggle');
-  const menu = document.getElementById('main-menu');
-  if (!toggle || !menu) return;
+  if (!toggle) return;
 
-  toggle.addEventListener('click', () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!isOpen));
-  });
+  const setOpen = (isOpen) => toggle.setAttribute('aria-expanded', String(isOpen));
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
 
-  // Fermer le menu avec Échap et rendre le focus au bouton
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      toggle.setAttribute('aria-expanded', 'false');
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
       toggle.focus();
     }
   });

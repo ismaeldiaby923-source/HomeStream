@@ -1,5 +1,6 @@
-node_modules/
-dist/
+# Clé OMDb : ne jamais la publier
 .env
-.env.local
+src/js/env.js
+
 .DS_Store
+.vscode/

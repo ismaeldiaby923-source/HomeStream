@@ -1,25 +1,34 @@
-/* ===== Variables (design tokens) ===== */
+/* ===== Variables (design tokens) — thème « Festival » : noir, or et tapis rouge ===== */
 :root {
-  --color-bg: #12101c;
-  --color-surface: #1e1b2e;
-  --color-surface-hover: #2a2640;
-  --color-border: #38334f;
-  --color-text: #f3f1fa;
-  --color-text-muted: #b5b0cc; /* contraste > 7:1 sur le fond */
-  --color-accent: #f5c518;
-  --color-accent-text: #14121f;
-  --color-error: #ff8a8a;
-  --color-focus: #7cc4ff;
+  --color-bg: #07080c;
+  --color-surface: #11131a;
+  --color-surface-hover: #181b24;
+  --color-border: rgb(201 164 92 / 0.22);
+  --color-text: #f5efe2;
+  --color-text-muted: #b5ab97; /* contraste > 7:1 sur le fond */
+  --color-accent: #c9a45c; /* or champagne */
+  --color-accent-light: #e8d3a0;
+  --color-accent-text: #07080c;
+  --color-red: #9e0f1e; /* tapis rouge */
+  --color-red-light: #b8142a;
+  --color-red-dark: #5c0812;
+  --color-error: #ff8a96;
+  --color-focus: #e8d3a0;
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --radius: 0.75rem;
+  --gold-gradient: linear-gradient(135deg, #8a6a2f 0%, #e8d3a0 45%, #c9a45c 60%, #8a6a2f 100%);
+
+  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --radius: 0.25rem;
   --space-xs: 0.25rem;
   --space-s: 0.5rem;
   --space-m: 1rem;
   --space-l: 1.5rem;
   --space-xl: 2.5rem;
   --max-width: 75rem;
-  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+  --header-height: 4.5rem;
+  --shadow: 0 1.125rem 2.8rem rgb(0 0 0 / 0.55);
+  --shadow-gold: 0 0 0 1px rgb(201 164 92 / 0.35), 0 1.25rem 3rem rgb(0 0 0 / 0.6);
 }
 
 /* ===== Reset léger ===== */
@@ -39,6 +48,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
@@ -50,8 +60,10 @@ img {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
   margin: 0 0 var(--space-m);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 p {
@@ -62,14 +74,23 @@ a {
   color: var(--color-accent);
 }
 
+a:hover {
+  color: var(--color-accent-light);
+}
+
 button,
 input {
   font: inherit;
 }
 
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
 /* Focus clavier bien visible (accessibilité) */
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 

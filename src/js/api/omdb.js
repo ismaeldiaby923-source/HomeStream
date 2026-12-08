@@ -1,56 +1,55 @@
-import { OMDB_API_KEY, OMDB_BASE_URL } from '../config.js';
+import { OMDB_BASE_URL } from '../config.js';
+import { getApiKey } from '../utils/apiKey.js';
 
 /**
- * Erreur métier levée lorsque l'API répond mais signale un problème
- * (film introuvable, clé invalide…).
+ * Envoie une requête à OMDb et renvoie la réponse JSON.
+ * Lève une erreur lisible si le réseau, le serveur ou OMDb échoue.
  */
-export class OmdbError extends Error {
-  constructor(message) {
-    super(message);
-    this.name = 'OmdbError';
-  }
-}
-
-/**
- * Appel générique à l'API OMDb.
- * @param {Record<string, string|number>} params paramètres de la requête
- * @param {AbortSignal} [signal] permet d'annuler une requête devenue inutile
- */
-async function request(params, signal) {
-  if (!OMDB_API_KEY) {
-    throw new OmdbError('Clé API manquante : créez un fichier .env (voir README).');
-  }
-
-  // URLSearchParams encode correctement les caractères spéciaux (espaces, &, …)
+async function request(params) {
+  const apiKey = await getApiKey();
   const url = new URL(OMDB_BASE_URL);
-  url.search = new URLSearchParams({ apikey: OMDB_API_KEY, ...params }).toString();
+  url.search = new URLSearchParams({ apikey: apiKey, ...params }).toString();
 
-  const response = await fetch(url, { signal });
+  let response;
+  try {
+    response = await fetch(url);
+  } catch {
+    throw new Error('connexion à OMDb impossible, vérifiez votre accès à Internet.');
+  }
+
+  if (response.status === 401) {
+    throw new Error('clé OMDb refusée, vérifiez le fichier .env.');
+  }
   if (!response.ok) {
-    throw new OmdbError(`Erreur réseau (${response.status}).`);
+    throw new Error(`le serveur OMDb a répondu ${response.status}.`);
   }
 
   const data = await response.json();
-  // OMDb renvoie toujours HTTP 200 : l'échec est indiqué par Response: "False"
   if (data.Response === 'False') {
-    throw new OmdbError(data.Error ?? 'Erreur inconnue.');
+    const error = new Error(translateOmdbError(data.Error));
+    error.notFound = data.Error === 'Movie not found!'; // simple absence de résultat
+    throw error;
   }
   return data;
 }
 
-/**
- * Recherche de films par titre (10 résultats par page).
- * @returns {Promise<{ movies: object[], total: number }>}
- */
-export async function searchMovies(title, page = 1, signal) {
-  const data = await request({ s: title, type: 'movie', page }, signal);
-  return { movies: data.Search, total: Number(data.totalResults) };
+/** Traduit les messages d'erreur les plus courants d'OMDb. */
+function translateOmdbError(message = '') {
+  const translations = {
+    'Movie not found!': 'aucun film trouvé.',
+    'Too many results.': 'trop de résultats, précisez le titre.',
+    'Incorrect IMDb ID.': 'identifiant de film incorrect.',
+    'Request limit reached!': 'limite quotidienne de requêtes OMDb atteinte.',
+  };
+  return translations[message] ?? message ?? 'erreur inconnue.';
 }
 
-/**
- * Détails d'un film à partir de son identifiant IMDb (ex : tt2015381).
- * @param {'short'|'full'} plot longueur du résumé
- */
-export function getMovieById(imdbId, plot = 'short', signal) {
-  return request({ i: imdbId, plot }, signal);
+/** Recherche des films par titre (10 résultats par page). */
+export function searchMovies(title, page = 1) {
+  return request({ s: title, type: 'movie', page: String(page) });
+}
+
+/** Détails d'un film à partir de son identifiant IMDb. */
+export function getMovieById(imdbId, plot = 'short') {
+  return request({ i: imdbId, plot });
 }

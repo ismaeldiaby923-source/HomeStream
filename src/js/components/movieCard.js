@@ -2,9 +2,8 @@ import { createElement, hasValue } from '../utils/dom.js';
 import { createPoster } from './poster.js';
 
 /**
- * Carte d'un film : affiche, titre, année, résumé (optionnel) et lien
- * vers la page de détails (movie.html?id=…).
- * @param {object} movie objet renvoyé par OMDb (Title, Year, Poster, imdbID, Plot?)
+ * Carte d'un film : affiche, titre, année, résumé (si disponible)
+ * et lien « En savoir plus » vers movie.html?id=…
  */
 export function createMovieCard(movie) {
   const titleId = `title-${movie.imdbID}`;
@@ -19,14 +18,12 @@ export function createMovieCard(movie) {
     body.append(createElement('p', { className: 'movie-card__plot', text: movie.Plot }));
   }
 
-  // aria-describedby : un lecteur d'écran annonce « En savoir plus, <titre> »
-  body.append(
-    createElement('a', {
-      className: 'button button--small movie-card__link',
-      text: 'En savoir plus',
-      attrs: { href: detailsUrl, 'aria-describedby': titleId },
-    }),
-  );
+  // aria-describedby : le lecteur d'écran annonce « En savoir plus, <titre du film> »
+  body.append(createElement('a', {
+    className: 'button button--small movie-card__link',
+    text: 'En savoir plus',
+    attrs: { href: detailsUrl, 'aria-describedby': titleId },
+  }));
 
   return createElement('li', { className: 'movie-card' }, [
     createElement('article', { className: 'movie-card__inner', attrs: { 'aria-labelledby': titleId } }, [
