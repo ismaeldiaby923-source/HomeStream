@@ -1,4 +1,4 @@
-# 🎬 Ciné Village
+# 🎬 HomeStream
 
 Application web permettant aux clients d'un cinéma de village de consulter les films
 à l'affiche, de rechercher un film et d'en afficher les détails.
