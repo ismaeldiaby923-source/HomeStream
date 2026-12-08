@@ -42,7 +42,7 @@ function createRatings(ratings) {
 }
 
 function renderMovie(movie) {
-  document.title = `${movie.Title} – Ciné Village`;
+  document.title = `${movie.Title} – HomeStream`;
 
   const meta = [movie.Year, movie.Rated, movie.Runtime].filter(hasValue).join(' · ');
   const content = createElement('div', { className: 'movie__content' }, [
