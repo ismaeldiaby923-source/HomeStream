@@ -1,4 +1,4 @@
-/* ===== Accueil : bandeau « tapis rouge » ===== */
+/*  Accueil : bandeau « tapis rouge » */
 .hero {
   position: relative;
   overflow: hidden;
@@ -81,7 +81,7 @@
   font-style: italic;
 }
 
-/* ===== Recherche ===== */
+/* Recherche */
 .search-form {
   margin-bottom: var(--space-l);
 }
@@ -132,7 +132,7 @@
   margin-bottom: var(--space-l);
 }
 
-/* ===== Détails d'un film ===== */
+/* Détails d'un film  */
 .back-link {
   display: inline-block;
   margin-bottom: var(--space-l);

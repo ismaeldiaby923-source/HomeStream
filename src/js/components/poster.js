@@ -2,8 +2,8 @@ import { POSTER_PLACEHOLDER_URL } from '../config.js';
 import { hasValue } from '../utils/dom.js';
 
 /**
- * Image d'affiche d'un film, remplacée par une image neutre
- * si l'affiche est absente ou ne se charge pas.
+Image d'affiche d'un film, remplacée par une image neutre
+si l'affiche est absente ou ne se charge pas.
  */
 export function createPoster(movie, { className, lazy = true } = {}) {
   const img = document.createElement('img');

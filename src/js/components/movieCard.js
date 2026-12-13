@@ -2,8 +2,8 @@ import { createElement, hasValue } from '../utils/dom.js';
 import { createPoster } from './poster.js';
 
 /**
- * Carte d'un film : affiche, titre, année, résumé (si disponible)
- * et lien « En savoir plus » vers movie.html?id=…
+Carte d'un film : affiche, titre, année, résumé (si disponible)
+et lien « En savoir plus » vers movie.html?id=…
  */
 export function createMovieCard(movie) {
   const titleId = `title-${movie.imdbID}`;

@@ -1,9 +1,9 @@
 let apiKeyPromise;
 
 /**
- * Renvoie la clé OMDb, lue dans src/js/env.js.
- * Ce fichier est généré à partir de .env par « node scripts/generate-env.mjs ».
- * L'import est dynamique pour afficher un message clair si le fichier manque.
+Renvoie la clé OMDb, lue dans src/js/env.js.
+Ce fichier est généré à partir de .env par « node scripts/generate-env.mjs ».
+L'import est dynamique pour afficher un message clair si le fichier manque.
  */
 export function getApiKey() {
   apiKeyPromise ??= import('../env.js')

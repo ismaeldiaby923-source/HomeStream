@@ -1,13 +1,3 @@
-/**
- * Recopie la clé OMDb du fichier .env dans src/js/env.js.
- *
- * Pourquoi ? Live Server refuse de servir les fichiers qui commencent par un point
- * (.env renvoie une erreur 404), le navigateur ne peut donc pas lire .env directement.
- * Les deux fichiers sont exclus de Git : la clé n'est jamais publiée.
- *
- * Utilisation (à relancer après chaque changement de clé) :
- *   node scripts/generate-env.mjs
- */
 import { readFile, writeFile } from 'node:fs/promises';
 
 const ENV_FILE = new URL('../.env', import.meta.url);

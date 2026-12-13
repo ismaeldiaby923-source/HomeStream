@@ -2,8 +2,8 @@ import { OMDB_BASE_URL } from '../config.js';
 import { getApiKey } from '../utils/apiKey.js';
 
 /**
- * Envoie une requête à OMDb et renvoie la réponse JSON.
- * Lève une erreur lisible si le réseau, le serveur ou OMDb échoue.
+Envoie une requête à OMDb et renvoie la réponse JSON.
+Lève une erreur lisible si le réseau, le serveur ou OMDb échoue.
  */
 async function request(params) {
   const apiKey = await getApiKey();
