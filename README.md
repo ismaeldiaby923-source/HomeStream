@@ -4,8 +4,7 @@ Application web permettant aux clients d'un cinéma de village de consulter les 
 à l'affiche, de rechercher un film et d'en afficher les détails.
 Les données proviennent de l'API [OMDb](https://www.omdbapi.com/).
 
-**Dépôt GitHub :** https://github.com/ismaeldiaby923-source/cinema-village
-
+**Dépôt GitHub :** https://github.com/ismaeldiaby923-source/HomeStream
 ## Pages
 
 | Page          | Rôle                                                                 |
